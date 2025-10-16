@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>年龄计算</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            height: 100vh;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+        div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: row;
+        }
+    </style>
+  </head>
+  <body>
+    <div>
+        <p>小明的年龄是</p>
+        <p id="xm">0</p>
+        <button onclick="xiaomingjia()">+</button>
+        <script>
+            function xiaomingjia(){
+                let xiaomingnianling = window.document.getElementById('xm');
+                let xiaoming = parseInt(xiaomingnianling.innerText);
+                let xmnianling = xiaoming +1;
+                xiaomingnianling.innerText = xmnianling;
+                return
+            }
+        </script>
+        <button onclick="xiaomingjian()">-</button>
+        <script>
+            function xiaomingjian(){
+                let xiaomingnianling = window.document.getElementById('xm');
+                let xiaoming = parseInt(xiaomingnianling.innerText);
+                let xmnianling = xiaoming -1;
+                xiaomingnianling.innerText = xmnianling;
+                return
+            }
+        </script>
+    </div>
+    <div>
+        <p>小红的年龄是</p>
+        <p id="xh">0</p>
+        <button onclick="xiaohongjia()">+</button>
+        <script>
+            function xiaohongjia(){
+                let xiaohongnianling = window.document.getElementById('xh');
+                let xiaohong = parseInt(xiaohongnianling.innerText);
+                let xhnianling = xiaohong +1;
+                xiaohongnianling.innerText = xhnianling;
+                return
+            }
+        </script>
+        <button onclick="xiaohongjian()">-</button>
+        <script>
+            function xiaohongjian(){
+                let xiaohongnianling = window.document.getElementById('xh');
+                let xiaohong = parseInt(xiaohongnianling.innerText);
+                let xhnianling = xiaohong -1;
+                xiaohongnianling.innerText = xhnianling;
+                return
+            }
+        </script>
+    </div>
+    <div>
+        <p>两人的年龄和是</p>
+        <button id="nl" onclick="nianling()">0</button>
+        <script>
+            function nianling(){
+                //获取标签信息
+                let xiaomingnianling = window.document.getElementById('xm');
+                let xiaohongnianling = window.document.getElementById('xh');
+                let nianlinghe = window.document.getElementById('nl');
+                //转化成数字
+                let xiaoming = parseInt(xiaomingnianling.innerText);
+                let xiaohong = parseInt(xiaohongnianling.innerText);
+                let nianling = parseInt(nianlinghe.innerText);
+                //运算，显示结果
+                let nlh = xiaoming +xiaohong;
+                nianlinghe.innerText = nlh;
+                return
+            }
+        </script>
+    </div>
+  </body>
