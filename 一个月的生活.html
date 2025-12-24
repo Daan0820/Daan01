@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>一个月的生活</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        p {
+            display: flex;
+            flex-direction: row;
+        }
+    </style>
+  </head>
+  <body>
+    <div>
+    <p><b>目标：活过30天</b></p>
+    <p id="ri">今天是第1天</p>
+    <p id="tl">当前体力值：10</p>
+    </div>
+    <div>
+        <button onclick="eat1()">吃饭</button>
+        <button onclick="run1()">跑步</button>
+        <button onclick="upclass1()">上课</button>
+        <button onclick="sleep()">睡觉</button>
+    </div>
+    <div>
+        <p id="wz"></p>
+    </div>
+    <script>
+        //角色信息
+        let name = "小明";
+        let sex = "男";
+        let age = 18;
+        let ti = 10;
+        let zhi = 10;
+
+        //工具信息
+        let tiLi = 10;
+        let day = 1;
+        let eatDie = 0;
+        let sleepDie = 0;
+        let tiup = 0;
+        let zhiup = 0;
+
+        document.getElementById("wz").innerHTML = "角色信息：<br>名字：" + name + "<br>性别：" + sex + "<br>年龄：" + age + "<br>体力：" + ti + "<br>智力：" + zhi;
+
+        //前端表示
+        function jieMian(){
+        document.getElementById("ri").innerHTML = "今天是第" + day + "天";
+        document.getElementById("tl").innerHTML = "当前体力值：" + tiLi;
+        document.getElementById("wz").innerHTML = "角色信息：<br>名字：" + name + "<br>性别：" + sex + "<br>年龄：" + age + "<br>体力：" + ti + "<br>智力：" + zhi;
+        }
+
+        //结束方法
+        function end(){
+            location.reload();
+            return;
+        }
+
+        //饿死判定
+        function eatDieE(){
+            if(eatDie < -3){
+                alert("你饿死了！");
+                end();
+            }else if (eatDie < 0){
+                alert("你感觉有点饿，你需要吃饭了");
+            }
+        }
+
+        function eat1(){
+            if(tiLi <= 0){
+                alert("体力值不足，请睡觉！");
+                jieMian();
+            }else {
+                eat();
+            }
+        }
+
+        function run1(){
+            if(tiLi <= 0){
+                alert("体力值不足，请睡觉！");
+                jieMian();
+                return;
+            }else {
+                run();
+            }
+        }
+
+        function upclass1(){
+            if(tiLi <= 0){
+                alert("体力值不足，请睡觉！");
+                jieMian();
+                return;
+            }else {
+                upclass();
+            }
+        }
+
+        function eat(){
+            tiLi--;
+            eatDie += 3;
+            if (eatDie >= 15){
+                alert("你撑死了！");
+                end();
+            }else if (eatDie >= 12){
+                alert("你感觉撑的不行");
+            }else if (eatDie >= 3){
+                alert("你吃饱了");
+            }
+            jieMian();
+        }
+
+        function run(){
+            tiLi--;
+            let shu = ti / 2;
+            let gl = Math.random()*100;
+            if(gl > ti){
+                tiup += 2;
+            }else {
+                tiup++;
+            }
+            if (tiup >= shu){
+                ti++;
+                tiup = 0;
+                alert("体力增加了！\n当前体力值：" + ti);
+            }
+            eatDie--;
+            sleepDie--;
+            eatDieE();
+            jieMian();
+        }
+
+        function upclass(){
+            tiLi--;
+            let shu = zhi / 2;
+            let gl = Math.random()*100;
+            if(gl > zhi){
+                zhiup += 2;
+            }else {
+                zhiup++;
+            }
+            if (zhiup >= shu){
+                zhi++;
+                zhiup = 0;
+                alert("智力增加了！\n当前智力值：" + zhi);
+            }
+            eatDie--;
+            sleepDie--;
+            eatDieE();
+            jieMian();
+        }
+
+        function sleep(){
+            day++;
+            eatDie--;
+            sleepDie++;
+            tiLi = 10;
+            if (sleepDie >= 7){
+                alert("你睡死了！");
+                end();
+            }
+            if (day > 30){
+                alert("你的生活结束了");
+                end();
+            }
+            eatDieE();
+            jieMian();
+        }
+
+        //随机选择
+        /*  
+        function xz(){
+            switch (Math.floor(Math.random() * 4)){
+                case 0:
+                    document.getElementById("sjxz").innerHTML = "随机选择结果：吃饭";
+                    eat1();
+                    break;
+                case 1:
+                    document.getElementById("sjxz").innerHTML = "随机选择结果：跑步";
+                    run1();
+                    break;
+                case 2:
+                    document.getElementById("sjxz").innerHTML = "随机选择结果：上课";
+                    upclass1();
+                    break;
+                case 3:
+                    document.getElementById("sjxz").innerHTML = "随机选择结果：睡觉";
+                    sleep();
+                    break;
+                }
+            }
+             */
+
+        //突发事件判定
+        function shiP(){
+            let sj = Math.floor(Math.random() * 2);
+            if (sj == 0){
+                switch (Math.floor(Math.random() * 4)){
+                case 0:
+                    // 请客事件
+                    qk();
+                    break;
+                case 1:
+                    run();
+                    break;
+                case 2:
+                    upclass();
+                    break;
+                case 3:
+                    sleep();
+                    break;
+                }
+            }
+        }
+    </script>
+  </body>
+</html>
